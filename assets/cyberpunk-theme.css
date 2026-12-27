@@ -1,0 +1,61 @@
+:root[data-theme="cyberpunk"] {
+  color-scheme: dark;
+  --cy-bg: #070b17;
+  --cy-surface: #0f182d;
+  --cy-raised: #17243e;
+  --cy-text: #e1f6ff;
+  --cy-muted: #89a6b8;
+  --cy-cyan: #00e5ff;
+  --cy-magenta: #ff2daa;
+  --cy-success: #53f5a4;
+  --cy-warning: #ffc857;
+  --cy-error: #ff6b6b;
+  --cy-line: color-mix(in srgb, var(--cy-cyan) 28%, transparent);
+  --cy-focus: 0 0 0 3px color-mix(in srgb, var(--cy-cyan) 30%, transparent);
+}
+
+[data-theme="cyberpunk"] body {
+  background: var(--cy-bg);
+  color: var(--cy-text);
+}
+
+[data-theme="cyberpunk"] :is(.panel, .card, dialog) {
+  background: var(--cy-surface);
+  border: 1px solid var(--cy-line);
+  box-shadow: 0 10px 35px #0008, 0 0 24px #00e5ff0d;
+}
+
+[data-theme="cyberpunk"] :is(input, select, textarea) {
+  background: var(--cy-raised);
+  color: var(--cy-text);
+  border: 1px solid #39506c;
+}
+
+[data-theme="cyberpunk"] :is(button, .btn) {
+  background: var(--cy-surface);
+  color: var(--cy-cyan);
+  border: 1px solid var(--cy-cyan);
+}
+
+[data-theme="cyberpunk"] :is(button, .btn).primary {
+  background: var(--cy-cyan);
+  color: #031018;
+}
+
+[data-theme="cyberpunk"] :is(button, .btn, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--cy-cyan);
+  outline-offset: 2px;
+  box-shadow: var(--cy-focus);
+}
+
+[data-theme="cyberpunk"] .muted { color: var(--cy-muted); }
+[data-theme="cyberpunk"] .danger { color: var(--cy-error); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="cyberpunk"] *,
+  [data-theme="cyberpunk"] *::before,
+  [data-theme="cyberpunk"] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+Verifiche eseguite:
+- Sintassi JavaScript e service worker: OK.
+- Compilazione sintattica Python: OK.
+- Manifest, file cache offline e riferimenti ID DOM: OK.
+- API locale FFmpeg: conversione di un WAV silenzioso di test in MP3,
+  FLAC, M4A, WAV e OGG: tutte HTTP 200 con dati in uscita.
+- Test interattivo Chromium: non eseguito; binario mancante nell'ambiente.
+- Installazione reale PWA su Windows/Android: da provare sul dispositivo.
