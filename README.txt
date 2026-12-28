@@ -1,4 +1,4 @@
-LolloMusic v1.1.0 - Lorenzo Baudino
+LolloMusic v1.2.0 - Lorenzo Baudino
 ==================================
 PWA per riferimenti Spotify e file audio propri o autorizzati.
 
@@ -11,6 +11,11 @@ WINDOWS 10/11
 5. In Chrome/Edge scegliere Installa PWA dal menu o dal pulsante disponibile.
    Mantenere aperto il server per convertire (max 100 MB per file).
    Nessuna dipendenza Python aggiuntiva.
+
+IMPORTA DA EXPORTIFY (anche senza Premium)
+Esporta le playlist da https://exportify.net e usa "Importa CSV Exportify"
+nel pannello "Archivio e conversione". Si possono scegliere più file.
+Vengono salvati i riferimenti ai brani, non l'audio.
 
 GITHUB PAGES / ANDROID
 Pubblicare il contenuto della cartella LolloMusic come sito statico HTTPS.
