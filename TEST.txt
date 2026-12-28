@@ -1,8 +1,12 @@
-Verifiche eseguite:
-- Sintassi JavaScript e service worker: OK.
-- Compilazione sintattica Python: OK.
-- Manifest, file cache offline e riferimenti ID DOM: OK.
-- API locale FFmpeg: conversione di un WAV silenzioso di test in MP3,
-  FLAC, M4A, WAV e OGG: tutte HTTP 200 con dati in uscita.
-- Test interattivo Chromium: non eseguito; binario mancante nell'ambiente.
-- Installazione reale PWA su Windows/Android: da provare sul dispositivo.
+LolloMusic v1.1.0 - Verifiche
+- Sintassi JavaScript, Python, DOM e cache PWA: OK.
+- Simulazione JavaScript import spo.env con secret fittizio, PKCE S256,
+  callback con state, scambio token, risposta playlist e logout: OK.
+  Nessun secret salvato o trasmesso.
+- Server locale: callback e risorse disponibili; accesso spo.env,
+  server.py e file non autorizzati negato: OK.
+- Conversione locale su file WAV silenzioso di test nei cinque formati: OK.
+- Autenticazione reale Spotify e ricerca: da verificare con il tuo
+  account e i tuoi permessi. Nessuna credenziale reale utilizzata.
+- Test UI in browser reale / installazione PWA Windows e Android:
+  da eseguire (Chromium non disponibile in ambiente).

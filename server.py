@@ -1,7 +1,7 @@
 """Local LolloMusic PWA server; accepts only uploaded local audio bytes."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 import json, shutil, subprocess, tempfile, os, threading, webbrowser, argparse
 
 ROOT = Path(__file__).resolve().parent
@@ -22,6 +22,24 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.end_headers()
         self.wfile.write(data)
+    def log_request(self, code="-", size="-"):
+        # Never log OAuth authorization codes or query strings.
+        self.log_message("%s %s %s", self.command, urlsplit(self.path).path, code)
+    def end_headers(self):
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("X-Content-Type-Options","nosniff")
+        super().end_headers()
+    def safe_static(self):
+        path=unquote(urlsplit(self.path).path)
+        permitted={"/","/index.html","/callback","/style.css","/app.js","/spotify.js","/sw.js","/manifest.webmanifest","/README.txt","/assets/cyberpunk-theme.css","/assets/icon-192.png","/assets/icon-512.png","/assets/lollo-logo.png"}
+        if self.headers.get("Host") not in (f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"):
+            self.reply(403,"Host non autorizzato");return False
+        if path not in permitted:
+            self.reply(404,"File non disponibile");return False
+        if path=="/callback": self.path="/index.html"
+        return True
+    def do_HEAD(self):
+        if self.safe_static(): super().do_HEAD()
     def do_GET(self):
         path=urlsplit(self.path).path
         if path=="/api/status":
@@ -29,7 +47,7 @@ class Handler(SimpleHTTPRequestHandler):
         elif path.startswith("/api/"):
             self.reply(404,"Endpoint non trovato")
         else:
-            super().do_GET()
+            if self.safe_static(): super().do_GET()
     def do_POST(self):
         u=urlsplit(self.path)
         if u.path!="/api/convert":
