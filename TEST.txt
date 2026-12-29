@@ -1,12 +1,34 @@
-LolloMusic v1.1.0 - Verifiche
-- Sintassi JavaScript, Python, DOM e cache PWA: OK.
-- Simulazione JavaScript import spo.env con secret fittizio, PKCE S256,
-  callback con state, scambio token, risposta playlist e logout: OK.
-  Nessun secret salvato o trasmesso.
-- Server locale: callback e risorse disponibili; accesso spo.env,
-  server.py e file non autorizzati negato: OK.
-- Conversione locale su file WAV silenzioso di test nei cinque formati: OK.
-- Autenticazione reale Spotify e ricerca: da verificare con il tuo
-  account e i tuoi permessi. Nessuna credenziale reale utilizzata.
-- Test UI in browser reale / installazione PWA Windows e Android:
-  da eseguire (Chromium non disponibile in ambiente).
+LolloMusic v1.3.2 - Verifiche
+- Sintassi JavaScript, Python: OK.
+- CSV Exportify, CSV LolloMusic con punto e virgola, titoli con virgola,
+  riferimenti generici senza URL, importazione ripetuta / dedup: OK
+  (test JS con archivio simulato).
+- URL YouTube validi e rifiuto host estranei: OK.
+- Ricerca YouTube Data API con filtro videoLicense=creativeCommon e
+  analisi risposta API simulata: OK. Nessuna chiave reale utilizzata.
+- Server locale, risorse JavaScript e stato FFmpeg: OK.
+- Conversione locale WAV silenzioso nei cinque formati: OK.
+- Interfaccia in browser reale / installazione PWA Windows e Android:
+  da verificare (Chromium presente solo come launcher non funzionante).
+- Autenticazione Spotify e ricerca YouTube reale: da verificare con
+  account/chiave e quota dell'utente.
+- Nessun download di audio online.
+
+v1.3.1 - Verifiche aggiuntive
+- Filtro CC attivo di default; disattivazione rimuove videoLicense
+  dalla richiesta. Simulazioni richieste API in entrambi i modi: OK.
+- Persistenza preferenza OFF/ON via localStorage simulato: OK.
+- Regressione parser/importazione CSV e validazione URL: OK.
+- Ricerca reale e controllo visivo della PWA: da verificare.
+
+v1.3.2 - Verifiche aggiuntive
+- Versione coerente tra pagina, manifest di rilascio e service worker: OK.
+- Controllo automatico e applicazione su avvio senza interazione: OK
+  (simulazione eventi service worker).
+- Rinvio applicazione dopo interazione e durante callback OAuth: OK.
+- Offline e versione già corrente: OK (simulazione).
+- Cache completa, pulizia solo cache della PWA corrente e richiesta
+  version.json non intercettata dal service worker: OK (simulazione).
+- Risorse HTTP del server locale, compreso version.json e update.js: OK.
+- Regressione filtro Creative Commons e importazione CSV: OK (simulazione).
+- Aggiornamento reale su GitHub Pages/Android da verificare dopo deploy.

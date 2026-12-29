@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
     def safe_static(self):
         path=unquote(urlsplit(self.path).path)
-        permitted={"/","/index.html","/callback","/style.css","/app.js","/spotify.js","/sw.js","/manifest.webmanifest","/README.txt","/assets/cyberpunk-theme.css","/assets/icon-192.png","/assets/icon-512.png","/assets/lollo-logo.png"}
+        permitted={"/","/index.html","/callback","/style.css","/app.js","/spotify.js","/youtube.js","/update.js","/version.json","/sw.js","/manifest.webmanifest","/README.txt","/assets/cyberpunk-theme.css","/assets/icon-192.png","/assets/icon-512.png","/assets/lollo-logo.png"}
         if self.headers.get("Host") not in (f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"):
             self.reply(403,"Host non autorizzato");return False
         if path not in permitted:

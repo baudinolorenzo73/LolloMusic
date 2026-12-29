@@ -1,4 +1,4 @@
-LolloMusic v1.2.0 - Lorenzo Baudino
+LolloMusic v1.3.2 - Lorenzo Baudino
 ==================================
 PWA per riferimenti Spotify e file audio propri o autorizzati.
 
@@ -7,15 +7,40 @@ WINDOWS 10/11
 2. Installare Python 3 se non presente (python.org).
 3. Per la conversione: installare FFmpeg e renderlo disponibile nel PATH,
    oppure mettere ffmpeg.exe nella stessa cartella di server.py.
+   Su Windows avvia Installa-FFmpeg.bat per installare via WinGet.
 4. Avviare Avvia-Windows.bat. Aprire http://127.0.0.1:8765/ se necessario.
 5. In Chrome/Edge scegliere Installa PWA dal menu o dal pulsante disponibile.
    Mantenere aperto il server per convertire (max 100 MB per file).
    Nessuna dipendenza Python aggiuntiva.
 
+AGGIORNAMENTI AUTOMATICI PWA
+- La versione è visibile nell'intestazione e nel pannello aggiornamenti.
+- All'avvio e al ritorno online la PWA controlla version.json e sw.js
+  all'indirizzo del sito dal quale è stata installata.
+- Una nuova versione pubblicata allo stesso indirizzo viene scaricata
+  automaticamente in una nuova cache. Se non hai iniziato a usare l'app,
+  viene attivata e ricaricata; altrimenti premi Applica aggiornamento
+  quando hai terminato il lavoro per evitare di perdere modifiche in corso.
+- Il pulsante Controlla aggiornamenti consente anche il controllo manuale.
+  Una connessione Internet è necessaria; offline l'archivio resta disponibile.
+- Pubblica tutti i file dello ZIP insieme su GitHub Pages, allo stesso
+  indirizzo della versione precedente. In ogni rilascio modifica la versione
+  in version.json, index.html e sw.js, mantenendole uguali.
+- IndexedDB e localStorage non vengono cancellati dagli aggiornamenti.
+  Un cambiamento di dominio, porta, profilo browser o percorso di installazione
+  può cambiare l'archivio accessibile; conserva un backup.
+- Il server Windows locale aggiorna la PWA dai file che gli fornisci:
+  non scarica o sostituisce automaticamente lo ZIP del programma dal web.
+  Per ricevere release remote usa la PWA ospitata su GitHub Pages, oppure
+  estrai manualmente il nuovo pacchetto nella cartella locale.
+
 IMPORTA DA EXPORTIFY (anche senza Premium)
-Esporta le playlist da https://exportify.net e usa "Importa CSV Exportify"
+Esporta le playlist da https://exportify.net e usa "Importa CSV brani"
 nel pannello "Archivio e conversione". Si possono scegliere più file.
 Vengono salvati i riferimenti ai brani, non l'audio.
+Supportati anche CSV esportati da LolloMusic e CSV generici con colonne
+Titolo, Artista, Album (facoltative le ultime due). Separatore virgola,
+punto e virgola o tabulazione. Le righe duplicate vengono ignorate.
 
 GITHUB PAGES / ANDROID
 Pubblicare il contenuto della cartella LolloMusic come sito statico HTTPS.
@@ -32,6 +57,13 @@ FUNZIONI
 - Link Spotify a brano, album o playlist, aggiunti anche in blocco.
   Titoli e artisti si possono modificare manualmente. Il link non viene
   espanso nei brani della playlist e non estrae l'audio o le copertine.
+- Associa YouTube: usa i brani visibili, seleziona fino a 10 righe e
+  cerca video. Il filtro facoltativo Solo Creative Commons è attivo
+  di default e viene ricordato nelle impostazioni del browser.
+  Puoi verificare i risultati nel sito ufficiale, associare un video,
+  incollare manualmente un URL, esportare le associazioni e importare
+  file locali legittimamente ottenuti, con metadati del riferimento.
+  La ricerca non scarica o estrae brani da YouTube.
 - Esportazione/importazione JSON dei riferimenti e dei relativi metadati.
   Il JSON non include audio; conservare sempre i file originali.
 - Salvataggio dei file audio già importati. Il convertitore locale li
@@ -40,6 +72,34 @@ FUNZIONI
   I dati IndexedDB sono separati per browser, profilo e indirizzo del sito.
   Cancellare dati del sito può eliminare la libreria; tenere una copia.
 - Accesso Spotify tramite PKCE, senza Client Secret. No scraping, no download di audio da Spotify.
+
+CONFIGURAZIONE YOUTUBE
+1. Apri https://console.cloud.google.com/apis/library/youtube.googleapis.com
+   e abilita YouTube Data API v3 in un tuo progetto Google Cloud.
+2. In API e servizi > Credenziali crea una API key per i dati pubblici.
+   Limita la chiave a YouTube Data API v3 e, se possibile, al sito di uso.
+   Per localhost verifica le restrizioni del referrer nel tuo progetto.
+3. Importa un CSV, apri Associa YouTube e incolla la chiave nel campo.
+   Non viene salvata su disco; viene inviata solo alla API Google e
+   cancellata quando chiudi la finestra. Senza chiave usa Ricerca manuale.
+4. Seleziona o deseleziona Solo Creative Commons, attivo di default.
+   Con filtro disattivato l'API ricerca tutti i video; la licenza resta
+   da verificare. La ricerca manuale non applica il filtro.
+   Seleziona fino a 10 brani e premi Cerca selezionati; ogni brano
+   richiede una chiamata API, soggetta alla quota del tuo progetto.
+5. Apri il video e verifica titolo, autore, diritti e licenza. CC BY
+   dichiarata non prova che chi ha caricato il video possieda i diritti.
+   Associa il link solo se corrisponde al riferimento.
+6. Per video propri, puoi scaricare da https://studio.youtube.com/ e
+   usare Importa file locale, se hai i diritti per l'audio contenuto.
+   FFmpeg estrae/converte l'audio di un MP4 locale. Non scarica da URL.
+7. Esporta associazioni CSV per conservare i link scelti. Puoi importare
+   il CSV in LolloMusic; i riferimenti esistenti non vengono sovrascritti.
+   Le associazioni sono salvate nello stesso archivio IndexedDB esistente.
+Riferimenti ufficiali:
+https://developers.google.com/youtube/data/reference/rest/v3/search/list
+https://developers.google.com/youtube/terms/developer-policies
+https://support.google.com/youtube/answer/56100
 
 CONFIGURAZIONE SPOTIFY (v1.1.0)
 1. Per mantenere il tuo URI http://127.0.0.1:8080/callback usa
